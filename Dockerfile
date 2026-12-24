@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY pom.xml .
 
-COPY src . /src
+COPY  index.jsp .
 
 RUN mvn clean package
 
