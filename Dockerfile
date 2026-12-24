@@ -1,10 +1,13 @@
+
 FROM maven:3.9-eclipse-temurin-17 AS build
 
 WORKDIR /app
 
 COPY pom.xml .
+COPY index.jsp .
 
-COPY  index.jsp .
+RUN mkdir -p src/main/webapp
+RUN cp index.jsp src/main/webapp/index.jsp
 
 RUN mvn clean package
 
